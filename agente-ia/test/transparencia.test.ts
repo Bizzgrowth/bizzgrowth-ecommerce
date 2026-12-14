@@ -121,3 +121,31 @@ describe('«Qué ve el agente» y «Probar»', () => {
     assert.deepEqual(validarPeticionProbar({ sesionId: 'sesion-12345', mensaje: ' hola ', estado: 'borrador' }), { sesionId: 'sesion-12345', estado: 'borrador', mensaje: 'hola', reiniciar: false });
   });
 });
+
+describe('«Probar» con tienda', () => {
+  it('lee el estado, el stock y los pedidos de verdad; crear y confirmar nunca llegan al CRM', async () => {
+    const llamadas: string[] = [];
+    const crm = {
+      tiendaEstado: async () => (llamadas.push('estado'), { activa: true, variantes: 12, conAgenda: false }),
+      tiendaStock: async (c: { consulta?: string }) => (llamadas.push(`stock:${c.consulta}`), { productos: [] }),
+      tiendaPedido: async (n: number) => (llamadas.push(`pedido:${n}`), { encontrado: false }),
+      tiendaUltimoPedido: async () => (llamadas.push('ultimo'), { encontrado: false }),
+      tiendaCrearPedido: async () => (llamadas.push('CREAR'), { numero: 99 }),
+      tiendaConfirmarPedido: async () => (llamadas.push('CONFIRMAR'), { ok: true }),
+    } as unknown as Parameters<typeof crmDePrueba>[0];
+    const prueba = crmDePrueba(crm);
+    assert.deepEqual(await prueba.tiendaEstado!(), { activa: true, variantes: 12, conAgenda: false });
+    await prueba.tiendaStock!({ consulta: 'tenis blancos' });
+    await prueba.tiendaPedido!(7);
+    await prueba.tiendaUltimoPedido!({ tipo: 'lead', id: 'x' });
+    assert.equal(((await prueba.tiendaCrearPedido!({})) as { simulado: boolean }).simulado, true);
+    assert.equal(((await prueba.tiendaConfirmarPedido!(7)) as { simulado: boolean }).simulado, true);
+    assert.deepEqual(llamadas, ['estado', 'stock:tenis blancos', 'pedido:7', 'ultimo']);
+  });
+
+  it('sin tienda en el CRM, la prueba tampoco la tiene', () => {
+    const prueba = crmDePrueba({} as Parameters<typeof crmDePrueba>[0]);
+    assert.equal(prueba.tiendaEstado, undefined);
+    assert.equal(prueba.tiendaCrearPedido, undefined);
+  });
+});

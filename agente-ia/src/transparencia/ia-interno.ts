@@ -98,7 +98,7 @@ export class MemoriaDePrueba implements ClienteHistorial {
   }
 }
 
-/** El CRM de una prueba: las consultas, de verdad; lo que tiene efecto, simulado (nada se aparta ni se confirma). Pura. */
+/** El CRM de una prueba: las consultas, de verdad; lo que tiene efecto, simulado (nada se aparta, se confirma ni se pide). Pura. */
 export function crmDePrueba(crm: DependenciasCerebro['crm']): DependenciasCerebro['crm'] {
   let n = 0;
   return {
@@ -108,6 +108,15 @@ export function crmDePrueba(crm: DependenciasCerebro['crm']): DependenciasCerebr
     ...(crm.agenteNegocio ? { agenteNegocio: crm.agenteNegocio.bind(crm) } : {}),
     ...(crm.agenteNegocioCategoria ? { agenteNegocioCategoria: crm.agenteNegocioCategoria.bind(crm) } : {}),
     ...(crm.agenteReglas ? { agenteReglas: crm.agenteReglas.bind(crm) } : {}),
+    // Tienda: el estado, el stock y los pedidos se leen de verdad (sin ellos «Probar» no ofrecía consultar_stock ni
+    // cotizar_pedido y respondía tallas sin mirar el inventario). Crear y confirmar no llegan al CRM: con `simulado`,
+    // ejecutarTienda responde antes de llamarlos; aquí solo existen para que la herramienta esté disponible.
+    ...(crm.tiendaEstado ? { tiendaEstado: crm.tiendaEstado.bind(crm) } : {}),
+    ...(crm.tiendaStock ? { tiendaStock: crm.tiendaStock.bind(crm) } : {}),
+    ...(crm.tiendaPedido ? { tiendaPedido: crm.tiendaPedido.bind(crm) } : {}),
+    ...(crm.tiendaUltimoPedido ? { tiendaUltimoPedido: crm.tiendaUltimoPedido.bind(crm) } : {}),
+    ...(crm.tiendaCrearPedido ? { tiendaCrearPedido: async () => ({ ok: true, simulado: true, numero: 0 }) } : {}),
+    ...(crm.tiendaConfirmarPedido ? { tiendaConfirmarPedido: async (numero: number) => ({ ok: true, simulado: true, numero }) } : {}),
     agendaIaApartar: async (p) => ({ ok: true as const, reservaId: `prueba-${++n}`, inicio: p.inicio, fin: p.inicio, estado: 'apartada' as const }),
     agendaIaLiberar: async () => ({ ok: true, estado: 'liberada' as const }),
     agendaIaConfirmar: async (p) => ({ ok: true as const, reservaId: p.reservaId, inicio: new Date().toISOString(), fin: new Date().toISOString(), estado: 'confirmada' as const }),
