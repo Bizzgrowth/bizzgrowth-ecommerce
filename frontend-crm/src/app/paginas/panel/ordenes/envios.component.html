@@ -1,0 +1,114 @@
+<!-- «Envíos»: cada pedido de la tienda con su pago y su envío. Se refresca sola (core/shared/datos/recurso.ts). -->
+<div class="filtros" role="tablist" [attr.aria-label]="'ENVIOS.FILTROS' | translate">
+  @for (opcion of filtros(); track opcion.valor) {
+    <button
+      type="button"
+      role="tab"
+      class="filtro"
+      [class.filtro--activo]="filtro() === opcion.valor"
+      [attr.aria-selected]="filtro() === opcion.valor"
+      [attr.data-filtro-envio]="opcion.valor"
+      (click)="filtro.set(opcion.valor)"
+    >
+      {{ etiquetaEstado(opcion.valor) }}
+      <span class="filtro__cuenta crm-cifra">{{ opcion.cuenta }}</span>
+    </button>
+  }
+</div>
+
+<section class="crm-tarjeta tabla-caja">
+  @if (lectura.primeraCarga()) {
+    <app-cargando-marca />
+  } @else if (lectura.error() && !lectura.tieneDatos()) {
+    <app-estado-vacio
+      icono="error"
+      variante="error"
+      [titulo]="'APP.AVISO_TECNICO.TITULO' | translate"
+      [descripcion]="'APP.AVISO_TECNICO.TEXTO' | translate"
+      [textoAccion]="'APP.REINTENTAR' | translate"
+      (accion)="lectura.recargar()"
+    />
+  } @else if (pedidos().length === 0) {
+    <app-estado-vacio icono="caja" [titulo]="'ENVIOS.VACIO_TITULO' | translate" [descripcion]="'ENVIOS.VACIO_TEXTO' | translate" />
+  } @else if (visibles().length === 0) {
+    <app-estado-vacio icono="sin-resultados" [titulo]="'ENVIOS.SIN_FILTRO_TITULO' | translate" [descripcion]="'ENVIOS.SIN_FILTRO_TEXTO' | translate" />
+  } @else {
+    <div class="tabla-desplazable" appAparecer>
+      <table class="tabla envios">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'ENVIOS.COL_PEDIDO' | translate }}</th>
+            <th scope="col">{{ 'ENVIOS.COL_CLIENTE' | translate }}</th>
+            <th scope="col">{{ 'ENVIOS.COL_PAGO' | translate }}</th>
+            <th scope="col">{{ 'ENVIOS.COL_ESTADO' | translate }}</th>
+            @if (puedeGestionar) {
+              <th scope="col" class="tabla__acciones-columna"><span class="oculto">{{ 'ENVIOS.COL_ACCIONES' | translate }}</span></th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of visibles(); track p.ordenId) {
+            <tr [attr.data-envio]="p.numero">
+              <td class="envios__pedido">
+                <span class="pedido crm-cifra">N.º {{ p.numero }}</span>
+                @if (p.creadoEn) {
+                  <span class="secundario">{{ fecha(p.creadoEn) }}</span>
+                }
+              </td>
+              <td class="envios__cliente">
+                <span class="cliente">{{ p.cliente }}@if (p.envio.ciudad) {<span class="ciudad"> · {{ p.envio.ciudad }}</span>}</span>
+                @if (p.articulos) {
+                  <span class="articulos" [attr.title]="p.articulos">{{ p.articulos }}</span>
+                }
+              </td>
+              <td class="envios__pago">
+                <span class="transporte">{{ pago(p) }}</span>
+                <span class="secundario crm-cifra">{{ monto(p.totalCop) }}</span>
+              </td>
+              <td class="envios__estado">
+                <app-badge-estado [tonoBadge]="tono(p.envio.estado)" [etiqueta]="etiquetaEstado(p.envio.estado)" />
+                @if (p.envio.transportadora || p.envio.guia) {
+                  <span class="secundario">{{ p.envio.transportadora || '' }}</span>
+                  @if (p.envio.guia) {
+                    <span class="secundario crm-cifra" data-guia>{{ 'ENVIOS.GUIA_N' | translate: { guia: p.envio.guia } }}</span>
+                  }
+                }
+              </td>
+              @if (puedeGestionar) {
+                <td class="tabla__acciones">
+                  <span class="acciones">
+                    @if (porConfirmar(p)) {
+                      <button matButton="outlined" type="button" [disabled]="ocupado() === p.ordenId" (click)="confirmar(p)" data-confirmar-contraentrega>
+                        {{ 'ENVIOS.CONFIRMAR' | translate }}
+                      </button>
+                    }
+                    @if (puedeDespachar(p)) {
+                      <button
+                        [matButton]="porConfirmar(p) ? 'text' : 'filled'"
+                        type="button"
+                        [disabled]="ocupado() === p.ordenId"
+                        (click)="despachar(p)"
+                        data-registrar-despacho
+                      >
+                        {{ 'ENVIOS.REGISTRAR_DESPACHO' | translate }}
+                      </button>
+                    }
+                    @if (enCamino(p)) {
+                      <button matButton="outlined" type="button" [disabled]="ocupado() === p.ordenId" (click)="entregado(p)" data-marcar-entregado>
+                        {{ 'ENVIOS.MARCAR_ENTREGADO' | translate }}
+                      </button>
+                    }
+                  </span>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="tabla-caja__pie crm-cifra">{{ 'ENVIOS.CONTEO' | translate: { n: visibles().length } }}</p>
+    @if (lectura.error()) {
+      <p class="tabla-caja__pie" role="status" data-sin-actualizar>{{ 'ENVIOS.SIN_ACTUALIZAR' | translate: { hora: horaLista() } }}</p>
+    }
+  }
+</section>

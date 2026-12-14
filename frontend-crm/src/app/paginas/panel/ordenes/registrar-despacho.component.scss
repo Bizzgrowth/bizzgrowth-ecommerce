@@ -1,0 +1,51 @@
+// «Registrar despacho»: el campo común del CRM (etiqueta arriba, caja con borde y foco), como «Nueva orden».
+@use '../leads/campo';
+
+:host {
+  --crm-campo-alto: 2.75rem;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--crm-e1) var(--crm-e3);
+  margin: 0;
+}
+
+.resumen__cliente {
+  font-weight: 600;
+  color: var(--crm-texto);
+}
+
+.resumen__dato {
+  font-size: 0.875rem;
+  color: var(--crm-texto-suave);
+}
+
+// El aviso de la contraentrega sin confirmar: el mismo marco completo del error del formulario, en tono de aviso.
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--crm-e2);
+  padding: var(--crm-e3);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--crm-texto);
+  background-color: var(--crm-aviso-fondo);
+  border: 1px solid var(--crm-aviso);
+  border-radius: var(--crm-radio-m);
+
+  app-icono {
+    flex: none;
+    margin-top: 1px;
+    color: var(--crm-aviso);
+  }
+}
+
+.aviso__cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--crm-e2);
+}

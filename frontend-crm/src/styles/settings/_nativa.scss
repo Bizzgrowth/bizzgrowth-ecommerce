@@ -1,0 +1,236 @@
+// Nativa Moda: capa editorial final (se carga la última). Radios mínimos, negro como
+// segundo color, violeta solo en la acción principal, títulos en Fraunces.
+$serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+$negro: #0a0a0a;
+$violeta: #7c3aed;
+$fucsia: #db2777;
+$error: #e11d48;
+
+:root,
+html {
+  --crm-radio-s: 2px;
+  --crm-radio-m: 2px;
+  --crm-radio-l: 4px;
+  --crm-radio-pildora: 2px;
+  --crm-campo-radio: 2px;
+  --crm-sombra-s: none;
+  --crm-sombra-m: 0 1px 0 rgba(10, 10, 10, 0.06);
+  --crm-borde: #e7e5e4;
+  --crm-borde-suave: #ecebea;
+  --crm-borde-fuerte: #d6d3d1;
+  --crm-superficie-tenue: #fafaf9;
+  --crm-superficie-hover: #f5f5f4;
+  // Estados: éxito violeta, aviso fucsia suave, error rojo.
+  --crm-exito: #6d28d9;
+  --crm-exito-fondo: #f3e8ff;
+  --crm-aviso: #be185d;
+  --crm-aviso-fondo: #fce7f3;
+  --crm-error: #{$error};
+  --crm-error-fondo: #fff1f2;
+  --crm-info: #6d28d9;
+  --crm-info-fondo: #f3e8ff;
+  --crm-neutro: #737373;
+  --crm-neutro-fondo: #f5f5f4;
+
+  --mat-sys-corner-none: 0;
+  --mat-sys-corner-extra-small: 2px;
+  --mat-sys-corner-extra-small-top: 2px 2px 0 0;
+  --mat-sys-corner-small: 2px;
+  --mat-sys-corner-medium: 3px;
+  --mat-sys-corner-large: 4px;
+  --mat-sys-corner-large-start: 4px;
+  --mat-sys-corner-large-end: 4px;
+  --mat-sys-corner-large-top: 4px 4px 0 0;
+  --mat-sys-corner-extra-large: 4px;
+  --mat-sys-corner-extra-large-top: 4px 4px 0 0;
+
+  --mat-sys-secondary: #{$negro};
+  --mat-sys-on-secondary: #fff;
+  --mat-sys-secondary-container: #f3e8ff;
+  --mat-sys-on-secondary-container: #2e1065;
+  --mat-sys-tertiary: #{$fucsia};
+  --mat-sys-error: #{$error};
+  --mat-sys-surface-container: #fff;
+  --mat-sys-surface-container-low: #fff;
+  --mat-sys-surface-container-high: #fff;
+  --mat-sys-surface-container-highest: #f5f5f4;
+  --mat-sys-outline: #d6d3d1;
+  --mat-sys-outline-variant: #e7e5e4;
+
+  @each $v in (filled, outlined, text, protected, tonal) {
+    --mat-button-#{$v}-container-shape: 2px;
+  }
+  --mat-button-filled-container-color: #{$violeta};
+  --mat-button-tonal-container-color: #{$negro};
+  --mat-button-tonal-label-text-color: #fff;
+  --mat-button-outlined-outline-color: #{$negro};
+  --mat-button-outlined-label-text-color: #{$negro};
+  --mat-button-text-label-text-color: #{$negro};
+  --mat-button-protected-container-color: #{$negro};
+  --mat-button-protected-label-text-color: #fff;
+  --mat-button-protected-container-elevation-shadow: none;
+  --mat-icon-button-container-shape: 2px;
+  --mat-fab-container-shape: 2px;
+  --mat-fab-small-container-shape: 2px;
+
+  --mat-form-field-outlined-container-shape: 2px;
+  --mat-form-field-outlined-outline-color: #d6d3d1;
+  --mat-form-field-outlined-focus-outline-color: #{$negro};
+  --mat-form-field-filled-container-shape: 2px;
+  --mat-select-container-shape: 2px;
+  --mat-select-panel-background-color: #fff;
+  --mat-autocomplete-container-shape: 2px;
+  --mat-menu-container-shape: 2px;
+  --mat-menu-container-color: #fff;
+  --mat-dialog-container-shape: 4px;
+  --mat-dialog-container-color: #fff;
+  --mat-dialog-subhead-font: #{$serif};
+  --mat-snack-bar-container-shape: 2px;
+  --mat-snack-bar-container-color: #{$negro};
+  --mat-snack-bar-supporting-text-color: #fff;
+  --mat-snack-bar-button-color: #ddd6fe;
+  --mat-chip-container-shape-radius: 2px;
+  --mat-chip-outline-color: #d6d3d1;
+  --mat-chip-selected-container-color: #{$negro};
+  --mat-chip-selected-label-text-color: #fff;
+  --mat-chip-selected-trailing-icon-color: #fff;
+  --mat-chip-elevated-selected-container-color: #{$negro};
+  --mat-chip-flat-selected-container-color: #{$negro};
+  --mat-card-elevated-container-shape: 4px;
+  --mat-card-outlined-container-shape: 4px;
+  --mat-card-filled-container-shape: 4px;
+  --mat-card-elevated-container-elevation: none;
+  --mat-datepicker-calendar-container-shape: 4px;
+  --mat-tooltip-container-shape: 2px;
+  --mat-tooltip-container-color: #{$negro};
+  --mat-tab-active-indicator-color: #{$negro};
+  --mat-tab-active-focus-indicator-color: #{$negro};
+  --mat-tab-active-hover-indicator-color: #{$negro};
+  --mat-tab-active-label-text-color: #{$negro};
+  --mat-tab-active-focus-label-text-color: #{$negro};
+  --mat-tab-active-hover-label-text-color: #{$negro};
+  --mat-tab-inactive-label-text-color: #737373;
+  --mat-tab-active-indicator-height: 1px;
+  --mat-tab-label-text-tracking: 0.08em;
+  --mat-table-header-headline-color: #737373;
+  --mat-table-header-headline-size: 0.6875rem;
+  --mat-table-header-headline-weight: 600;
+  --mat-table-header-headline-tracking: 0.1em;
+  --mat-table-row-item-outline-color: #ecebea;
+  --mat-slide-toggle-selected-track-color: #{$negro};
+  --mat-slide-toggle-selected-hover-track-color: #{$negro};
+  --mat-slide-toggle-selected-focus-track-color: #{$negro};
+  --mat-slide-toggle-selected-pressed-track-color: #{$negro};
+  --mat-checkbox-selected-icon-color: #{$negro};
+  --mat-checkbox-selected-hover-icon-color: #{$negro};
+  --mat-checkbox-selected-focus-icon-color: #{$negro};
+  --mat-radio-selected-icon-color: #{$negro};
+  --mat-radio-selected-hover-icon-color: #{$negro};
+  --mat-radio-selected-focus-icon-color: #{$negro};
+  --mat-progress-spinner-active-indicator-color: #{$violeta};
+  --mat-badge-background-color: #{$fucsia};
+}
+
+// ── Radios: todo lo redondeado pasa a esquina casi recta ──
+.mat-mdc-card, .mat-mdc-dialog-surface, .mat-mdc-menu-panel, .mat-mdc-select-panel,
+.mat-mdc-autocomplete-panel, .mat-mdc-snack-bar-container .mdc-snackbar__surface,
+.mdc-notched-outline__leading, .mat-mdc-chip, .mat-mdc-standard-chip,
+.crm-tarjeta, .crm-badge, .card, [class*='tarjeta'], [class*='chip'], [class*='pildora'],
+[class*='badge'], [class*='etiqueta'], [class*='kpi'], [class*='panel__'], [class*='caja'],
+[class*='toast'], [class*='aviso'], [class*='filtro'], [class*='bloque'], [class*='resumen'],
+[class*='seccion'], [class*='modal'], [class*='dialog'], input:not([type='radio']):not([type='checkbox']),
+select, textarea, button:not(.mat-mdc-icon-button):not([class*='avatar']) {
+  border-radius: 2px !important;
+}
+.mdc-notched-outline__leading { border-radius: 2px 0 0 2px !important; }
+.mdc-notched-outline__trailing { border-radius: 0 2px 2px 0 !important; }
+
+// ── Botones ──
+.mat-mdc-button-base { letter-spacing: 0.02em; }
+.mat-mdc-unelevated-button:not(:disabled) { background-color: $violeta; }
+.mat-mdc-unelevated-button:not(:disabled):hover { background-color: #6d28d9; }
+.mat-mdc-outlined-button:not(:disabled) { border-color: $negro !important; color: $negro !important; }
+.mat-mdc-outlined-button:not(:disabled):hover { background: $negro !important; color: #fff !important; }
+.mat-mdc-button:not(:disabled):not(.mat-mdc-unelevated-button):not(.mat-mdc-outlined-button) { color: $negro; }
+
+// Enlaces: negro subrayado, nunca azul.
+a:not([class]), .cabecera-pagina__enlace, a.enlace, [class*='__enlace'] {
+  color: $negro !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+// ── Títulos editoriales ──
+h1, .cabecera-pagina__titulo, .pestanas-modulo__titulo, [class*='titulo-pagina'], [class*='__titulo--pagina'] {
+  font-family: $serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.015em !important;
+  color: $negro !important;
+}
+.cabecera-pagina__titulo, .pestanas-modulo__titulo, app-cabecera-pagina h1, app-pestanas-modulo h1 {
+  font-size: 2.5rem !important;
+  line-height: 1.1 !important;
+}
+h2, h3, .mat-mdc-dialog-title, .mat-mdc-card-title, [class*='tarjeta__titulo'], [class*='seccion__titulo'] {
+  font-family: $serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+}
+.cabecera-pagina, .pestanas-modulo__cabecera { padding-block: 0.75rem 1.25rem !important; }
+.cabecera-pagina__descripcion, .pestanas-modulo__descripcion { color: #737373 !important; }
+
+// Pestañas del módulo: texto en mayúsculas finas, subrayado negro, sin píldoras.
+.pestanas-modulo__opcion {
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem !important;
+  color: #737373 !important;
+  box-shadow: none !important;
+}
+.pestanas-modulo__opcion--activa, .pestanas-modulo__opcion.activa, .pestanas-modulo__opcion[aria-selected='true'] {
+  color: $negro !important;
+  box-shadow: inset 0 -1px 0 $negro !important;
+}
+.pestanas-modulo__aviso { background: $fucsia !important; color: #fff !important; border-radius: 2px !important; }
+.mat-mdc-tab .mdc-tab__text-label { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.08em; }
+
+// ── Tablas: cabecera sobria ──
+.mat-mdc-header-row, .mat-mdc-header-cell, table thead th, table thead tr {
+  background: #fafaf9 !important;
+}
+.mat-mdc-header-cell, table thead th {
+  text-transform: uppercase;
+  font-size: 0.6875rem !important;
+  letter-spacing: 0.1em;
+  font-weight: 600 !important;
+  color: #737373 !important;
+  border-bottom: 1px solid $negro !important;
+}
+.mat-mdc-table, table { border-radius: 0 !important; }
+
+// ── Badges / chips de estado ──
+.crm-badge {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  &__punto { border-radius: 0 !important; width: 0.3125rem; height: 0.3125rem; }
+}
+
+// ── Avatares de iniciales: negro sólido, cuadrados suaves ──
+.initials-avatar, [class*='avatar__iniciales'], [class*='iniciales'], app-avatar .avatar, app-avatar span {
+  background-color: $negro !important;
+  color: #fff !important;
+  font-family: $serif;
+}
+
+// ── Snackbars / toasts ──
+.mat-mdc-snack-bar-container .mdc-snackbar__surface { background: $negro !important; box-shadow: none !important; }
+
+// ── Superficies: borde fino, sin sombra ──
+.mat-mdc-card, .crm-tarjeta { box-shadow: none !important; border: 1px solid #ecebea; }
+.mat-mdc-dialog-surface { box-shadow: 0 24px 48px rgba(10, 10, 10, 0.12) !important; }
+

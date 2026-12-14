@@ -1,0 +1,141 @@
+// «Envíos»: los mismos filtros en píldora de «Órdenes» (con su cuenta) y la tabla común del CRM (.tabla).
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--crm-e4);
+  min-width: 0;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--crm-e2);
+}
+
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--crm-e2);
+  min-height: 2.25rem;
+  padding: 0 var(--crm-e3);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--crm-texto-suave);
+  background-color: var(--crm-superficie);
+  border: 0.0625rem solid var(--crm-borde);
+  border-radius: var(--crm-radio-pildora);
+  cursor: pointer;
+  transition:
+    background-color var(--crm-transicion),
+    border-color var(--crm-transicion);
+
+  &:hover {
+    border-color: var(--crm-borde-fuerte);
+    color: var(--crm-texto);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid var(--crm-acento);
+    outline-offset: 0.125rem;
+  }
+
+  &--activo {
+    background-color: var(--crm-acento-suave);
+    border-color: var(--crm-acento);
+    color: var(--crm-acento-fuerte);
+  }
+}
+
+.filtro__cuenta {
+  font-weight: 700;
+  color: inherit;
+  opacity: 0.75;
+}
+
+.envios {
+  td {
+    vertical-align: top;
+  }
+
+  th,
+  td {
+    padding-inline: var(--crm-e3);
+  }
+}
+
+.envios__pedido {
+  inline-size: 1%;
+  white-space: nowrap;
+}
+
+.envios__pago,
+.envios__estado {
+  inline-size: 1%;
+  white-space: nowrap;
+}
+
+.cliente {
+  display: block;
+  font-weight: 600;
+  color: var(--crm-texto);
+}
+
+.ciudad {
+  font-weight: 400;
+  color: var(--crm-texto-suave);
+}
+
+.pedido {
+  display: block;
+  font-weight: 600;
+  color: var(--crm-texto);
+  white-space: nowrap;
+}
+
+.articulos {
+  display: -webkit-box;
+  max-inline-size: 22rem;
+  margin-top: 0.125rem;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--crm-texto-suave);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.transporte {
+  display: block;
+  color: var(--crm-texto);
+}
+
+.secundario {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--crm-texto-tenue);
+}
+
+.tenue {
+  color: var(--crm-texto-tenue);
+}
+
+// Una acción debajo de otra, alineadas a la derecha: la columna no crece hasta empujar la tabla.
+.acciones {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--crm-e1);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
