@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>melao | Belleza que se nota</title>
+<meta name="description" content="Herramientas de belleza para cabello, rostro, cuerpo y uñas. Tienda de demostración.">
+<meta name="theme-color" content="#7D0F35"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%237d0f35'/%3E%3Cpath d='M6 0h20v13a3 3 0 0 1-6 0v7a4 4 0 0 1-8 0v-5a3 3 0 0 1-6 0z' fill='%23f7a823'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<p class="aviso">Envío gratis desde $200.000</p>
+<header class="cabeza">
+  <a class="logo" href="#inicio">melao</a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#catalogo" data-cat="Cabello"><b class="ficha">Popular</b>Cabello</a>
+    <a href="#catalogo" data-cat="Rostro">Rostro</a>
+    <a href="#catalogo" data-cat="Cuerpo">Cuerpo</a>
+    <a href="#catalogo" data-cat="Uñas">Uñas</a>
+    <a href="#favoritos"><b class="ficha miel">Hasta −26 %</b>Ofertas</a>
+    <a href="#regalo">Para regalar</a>
+    <a href="#guias">Guías</a>
+  </nav>
+  <div class="acciones">
+    <button id="ir-buscar" aria-label="Buscar productos"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+    <button id="abrir-bolsa" aria-label="Abrir la bolsa"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/></svg><span id="cuenta">0</span></button>
+    <button id="abrir-menu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="hero" id="inicio" aria-label="Lanzamientos">
+  <div class="lamina l1 activa">
+    <h1 class="gigante" style="--t:14.6vw">Melenón</h1>
+    <img class="prod" src="img/hero-soplo.webp" alt="Cepillo secador Soplo, color cereza" fetchpriority="high">
+    <p class="mano m1">mango que no resbala<svg viewBox="0 0 90 40"><path d="M86 8C60 2 30 8 6 28M6 28l5-15M6 28l16-2"/></svg></p>
+    <p class="mano m2">cable que gira<svg viewBox="0 0 90 40"><path d="M86 30C60 38 30 32 6 14M6 14l15-4M6 14l7 14"/></svg></p>
+    <div class="texto"><p class="sub">Cepillo secador Soplo</p><p class="frase">Seca, alisa y da volumen <span class="aro">en una pasada<svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M150 6C60 4 6 20 6 42s70 34 150 33 138-16 138-38S240 4 120 9"/></svg></span></p><button class="boton miel" data-ver="soplo">Lo quiero</button></div>
+  </div>
+  <div class="lamina l2">
+    <h2 class="gigante" style="--t:12.2vw">Sin pelos</h2>
+    <img class="prod" src="img/hero-seda.webp" alt="Depiladora IPL Seda, color rosa" loading="lazy">
+    <p class="mano m1">ventana amplia<svg viewBox="0 0 90 40"><path d="M86 8C60 2 30 8 6 28M6 28l5-15M6 28l16-2"/></svg></p>
+    <p class="mano m2">cabe en la mano<svg viewBox="0 0 90 40"><path d="M86 30C60 38 30 32 6 14M6 14l15-4M6 14l7 14"/></svg></p>
+    <div class="texto"><p class="sub">Depiladora IPL Seda</p><p class="frase">Depilación con luz <span class="aro">desde tu cama<svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M150 6C60 4 6 20 6 42s70 34 150 33 138-16 138-38S240 4 120 9"/></svg></span></p><button class="boton" data-ver="seda">Lo quiero</button></div>
+  </div>
+  <div class="lamina l3">
+    <h2 class="gigante" style="--t:14.2vw">Uñotas</h2>
+    <img class="prod ancho" src="img/hero-destello.webp" alt="Lámpara Destello con esmaltes Melao" loading="lazy">
+    <div class="texto"><p class="sub">Lámpara Destello y esmaltes Melao</p><p class="frase">Manicure de salón <span class="aro">sin salir<svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M150 6C60 4 6 20 6 42s70 34 150 33 138-16 138-38S240 4 120 9"/></svg></span></p><button class="boton" data-ver="destello">Lo quiero</button></div>
+  </div>
+  <div class="control"><button data-l="0" aria-label="Lanzamiento 1"></button><button data-l="1" aria-label="Lanzamiento 2"></button><button data-l="2" aria-label="Lanzamiento 3"></button><button id="pausa" aria-label="Pausar"></button></div>
+</section>
+
+<section class="nuevos" aria-labelledby="t-nuevos">
+  <svg class="goteo" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc04a"/><stop offset="1" stop-color="#ee8f0c"/></linearGradient></defs>
+    <path fill="url(#mi)" d="M0 0H1440V40C1426 28 1426 34 1413 40Q1391 40 1391 60V88A16 16 0 0 1 1359 88V60Q1359 40 1337 40C1319 28 1319 34 1301 40Q1279 40 1279 60V136A24 24 0 0 1 1231 136V60Q1231 40 1209 40C1188 28 1188 34 1168 40Q1146 40 1146 60V72A16 16 0 0 1 1114 72V60Q1114 40 1092 40C1016 28 1016 34 939 40Q917 40 917 60V46A12 12 0 0 1 893 46V60Q893 40 871 40C713 28 713 34 555 40Q533 40 533 60V49A13 13 0 0 1 507 49V60Q507 40 485 40C412 28 412 34 339 40Q317 40 317 60V79A17 17 0 0 1 283 79V60Q283 40 261 40C246 28 246 34 230 40Q208 40 208 60V127A23 23 0 0 1 162 127V60Q162 40 140 40C124 28 124 34 107 40Q85 40 85 60V55A15 15 0 0 1 55 55V60Q55 40 33 40C16 30 16 34 0 40Z"/><path fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" d="M176 54V119M293 54V71M1124 54V64M1245 54V128M1369 54V80M600 12H760M800 12H822"/></svg>
+  <h2 id="t-nuevos">Recién salidos</h2>
+  <div class="duo" id="duo"></div>
+</section>
+
+<section class="franja" aria-label="Categorías"><div class="riel cats">
+  <a href="#catalogo" data-cat="Cabello"><img src="img/cat-cabello.webp" alt="" loading="lazy">Cabello</a>
+  <a href="#catalogo" data-cat="Rostro"><img src="img/cat-facial.webp" alt="" loading="lazy">Rostro</a>
+  <a href="#catalogo" data-cat="Cuerpo"><img src="img/cat-personal.webp" alt="" loading="lazy">Cuerpo</a>
+  <a href="#catalogo" data-cat="Uñas"><img src="img/cat-unas.webp" alt="" loading="lazy">Uñas</a>
+  <a href="#regalo"><img src="img/cat-kits.webp" alt="" loading="lazy">Para regalar</a>
+</div></section>
+
+<div class="cinta"><div class="pista" id="pista"></div></div>
+
+<section class="franja" id="favoritos" aria-labelledby="t-fav"><h2 id="t-fav">Las más pedidas</h2><p class="bajada">Se ganaron el puesto fijo en el tocador.</p>
+  <div class="carrusel"><button class="flecha izq" aria-label="Anteriores">‹</button><div class="riel prods" id="riel-fav"></div><button class="flecha der" aria-label="Siguientes">›</button></div></section>
+
+<section class="franja rubor" id="catalogo" aria-labelledby="t-cat"><h2 id="t-cat">¿Qué nos hacemos hoy?</h2>
+  <div class="filtros"><div id="tabs" role="group" aria-label="Filtrar por categoría"></div><label><span class="oculto">Buscar productos</span><input id="q" type="search" placeholder="Buscar: plancha, uñas…"></label></div>
+  <div class="rejilla" id="rejilla"></div><button class="boton centro" id="mas">Ver los 16 productos</button></section>
+
+<section class="franja" aria-labelledby="t-looks"><h2 id="t-looks">Ya se lo están gozando</h2><p class="bajada">Toca el producto para verlo de cerca.</p><div class="riel looks" id="riel-looks"></div></section>
+
+<section class="razones" aria-label="Compra fácil">
+  <div><svg viewBox="0 0 48 48"><path d="M4 14h24v20H4zM28 21h9l7 7v6H28z"/><circle cx="13" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg><h3>Envíos a toda Colombia</h3><p>Llega a la puerta de tu casa, vivas donde vivas.</p></div>
+  <div><svg viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="22" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M11 19v10M37 19v10"/></svg><h3>Pagas al recibir</h3><p>Contraentrega en las ciudades principales.</p></div>
+  <div><svg viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38M12 29h9"/></svg><h3>O como prefieras</h3><p>Tarjeta, PSE o Nequi.</p></div>
+  <div><svg viewBox="0 0 48 48"><path d="M6 8h36v26H22l-10 8v-8H6zM15 18h18M15 25h11"/></svg><h3>Te asesoramos</h3><p>Cuéntanos cómo es tu pelo o tu piel y te decimos cuál llevar.</p></div>
+</section>
+
+<section class="franja"><div class="faq"><img src="img/faq.webp" alt="Mujer asomándose bajo un antifaz de satín rosa" loading="lazy"><div><h2>¿Te quedó la duda?</h2>
+  <details name="f" open><summary>¿Hacen envíos a toda Colombia?</summary><p>Sí. El costo depende de tu ciudad y es gratis desde $200.000.</p></details>
+  <details name="f"><summary>¿Cuál cepillo me sirve si tengo el pelo rizado?</summary><p>Soplo, si quieres secar y dar volumen. Lisa Mini, si ya lo tienes seco y solo vas a retocar.</p></details>
+  <details name="f"><summary>¿La depiladora IPL sirve para todas las pieles?</summary><p>No. La luz pulsada no se recomienda en pieles muy oscuras ni en vello muy claro. Escríbenos antes de comprar.</p></details>
+  <details name="f"><summary>¿Y si me llega dañado?</summary><p>Mándanos una foto por WhatsApp y lo cambiamos.</p></details></div></div></section>
+
+<section class="franja rubor" id="guias" aria-labelledby="t-guias"><h2 id="t-guias">Aprende el truco</h2><div class="guias">
+  <details><summary><img src="img/guia-1.webp" alt="" loading="lazy"><h3>Volumen que dura hasta la noche</h3><span>Ver los pasos</span></summary><ol><li>Seca el pelo hasta que esté apenas húmedo.</li><li>Divide en cuatro y empieza por la nuca.</li><li>Gira el cepillo en la raíz y cuenta hasta cinco.</li><li>Termina con aire frío.</li></ol></details>
+  <details><summary><img src="img/guia-2.webp" alt="" loading="lazy"><h3>Gua sha en tres minutos</h3><span>Ver los pasos</span></summary><ol><li>Pon unas gotas de sérum o aceite.</li><li>Desliza del mentón hacia la oreja, suave.</li><li>Sigue con el pómulo y la frente, siempre hacia afuera.</li><li>Repite cinco veces por lado.</li></ol></details>
+  <details><summary><img src="img/guia-3.webp" alt="" loading="lazy"><h3>Manicure en casa sin accidentes</h3><span>Ver los pasos</span></summary><ol><li>Lima en una sola dirección.</li><li>Usa la pulidora en velocidad baja.</li><li>Aplica capas delgadas de esmalte.</li><li>Seca cada capa en la lámpara.</li></ol></details>
+</div></section>
+
+<section class="regalo" id="regalo"><img src="img/regalo.webp" alt="" loading="lazy"><div class="texto"><h2>Regala melao</h2><p>Arma la caja con lo que más le guste. Nosotros ponemos el moño.</p><a class="boton miel" data-wa="Hola, melao. Quiero armar una caja de regalo." href="#">Armar una caja</a></div></section>
+</main>
+
+<footer><a class="logo" href="#inicio">melao</a><nav aria-label="Pie"><a href="#catalogo" data-cat="Todo">Todos los productos</a><a href="#favoritos">Las más pedidas</a><a href="#guias">Guías</a><a href="#regalo">Para regalar</a></nav>
+<p class="nota">Sitio de demostración. Marca, productos, precios, descuentos y opiniones de ejemplo. Imágenes creadas con inteligencia artificial.</p></footer>
+
+<a class="wa" data-wa="Hola, melao. Tengo una pregunta." href="#" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.300-4A8 8 0 1 1 8.400 19z"/><path d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2-1-.9.8a5 5 0 0 1-2.400-2.400l.8-.9-1-2z" class="r"/></svg></a>
+<dialog id="ficha" aria-labelledby="f-n"><button class="cerrar" aria-label="Cerrar">×</button><div id="ficha-c"></div></dialog>
+<dialog id="bolsa" aria-labelledby="b-t"><button class="cerrar" aria-label="Cerrar">×</button><h2 id="b-t">Tu bolsa</h2><div id="bolsa-c"></div></dialog>
+<script src="config.js"></script><script src="productos.js"></script><script src="tienda.js"></script>
+</body></html>
